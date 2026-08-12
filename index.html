@@ -1,0 +1,104 @@
+{`<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>選択肢ノベルゲーム</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #111;
+      color: white;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .choices {
+      display: flex;
+      gap: 40px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: white;
+      color: black;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .result {
+      font-size: 72px;
+      font-weight: bold;
+    }
+
+    .restart {
+      position: absolute;
+      bottom: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 最初の画面 -->
+  <div id="start" class="screen active">
+    <div class="choices">
+      <button onclick="showScreen('failure')">何照れてんの</button>
+      <button onclick="showScreen('success')">愛してるよ</button>
+    </div>
+  </div>
+
+  <!-- 失敗画面 -->
+  <div id="failure" class="screen">
+    <div class="result">失敗</div>
+    <button class="restart" onclick="showScreen('start')">最初から</button>
+  </div>
+
+  <!-- 成功画面 -->
+  <div id="success" class="screen">
+    <div class="result">成功</div>
+    <button class="restart" onclick="showScreen('start')">最初から</button>
+  </div>
+
+  <script>
+    function showScreen(screenId) {
+      // すべての画面を非表示にする
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      // 選んだ画面だけ表示する
+      document.getElementById(screenId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>`}
